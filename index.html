@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#536744">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Mérindol">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <title>Maison Mérindol</title>
+  <style>
+    *{box-sizing:border-box} body{margin:0;min-height:100vh;background:#f6f3eb;color:#34432f;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex;align-items:center;justify-content:center;padding:24px}
+    main{width:min(100%,560px);background:white;border-radius:22px;padding:28px 24px;text-align:center;box-shadow:0 12px 40px #26351d18}
+    img{width:128px;height:128px;border-radius:26px;margin:4px auto 16px} h1{font-size:26px;margin:8px 0} p{line-height:1.55;color:#5d6958} a{display:inline-block;margin-top:12px;padding:14px 20px;background:#536744;color:white;border-radius:12px;text-decoration:none;font-weight:650;word-break:break-all}
+    .small{font-size:13px;margin-top:20px}
+  </style>
+</head>
+<body>
+<main>
+  <img src="icons/icon-192.png" alt="Icône Maison Mérindol">
+  <h1>Maison Mérindol</h1>
+  <p>Petit test de l'application installable sur iPhone.</p>
+  <p>Lorsque nous aurons configuré le lien de ton application Google Apps Script, le bouton ci-dessous ouvrira Maison Mérindol.</p>
+  <a id="openApp" href="#">Ouvrir Maison Mérindol</a>
+  <p class="small">Cette première version est un prototype d'installation PWA. Elle ne contient pas encore le site ni ses données.</p>
+</main>
+<script src="app-config.js"></script>
+<script>
+  const url = window.MERINDOL_APP_URL || '';
+  const btn = document.getElementById('openApp');
+  if(url && url.startsWith('https://')) { btn.href=url; btn.target='_blank'; }
+  else { btn.addEventListener('click', e => { e.preventDefault(); alert('Le lien Google Apps Script sera configuré dans app-config.js à la prochaine étape.'); }); }
+  if('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body>
+</html>
