@@ -9,28 +9,28 @@
   <meta name="apple-mobile-web-app-title" content="Mérindol">
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
-  <title>Maison Mérindol</title>
+  <title>Ouverture de Maison Mérindol…</title>
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #f5f1e8; color: #333; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; padding: 24px; }
     main { max-width: 440px; width: 100%; text-align: center; padding: 32px 24px; background: #fff; border-radius: 20px; box-shadow: 0 8px 30px rgba(0,0,0,.08); }
-    h1 { font-size: 1.8rem; font-weight: 600; margin: 0 0 12px; }
-    p { line-height: 1.55; margin: 0 0 24px; }
-    a { display: block; padding: 16px 20px; background: #48634f; color: #fff; text-decoration: none; border-radius: 12px; font-size: 1.05rem; font-weight: 600; }
-    .small { margin-top: 18px; margin-bottom: 0; font-size: .85rem; color: #666; }
+    h1 { font-size: 1.5rem; font-weight: 600; margin: 0 0 12px; }
+    p { line-height: 1.55; margin: 0 0 20px; }
+    a { display: inline-block; padding: 14px 20px; background: #48634f; color: #fff; text-decoration: none; border-radius: 12px; font-size: 1rem; font-weight: 600; }
   </style>
 </head>
 <body>
   <main>
-    <h1>Maison Mérindol</h1>
-    <p>Pour accéder à votre application, appuyez sur le bouton ci-dessous.</p>
-    <a href="https://script.google.com/macros/s/AKfycbwL_onXxhgq3uibKBuFFF7Rw7U2FqEsQH6D2PW4RlmArprp-F61M5pYuXaoMGQ4jtR9/exec" target="_self">Ouvrir Maison Mérindol</a>
-    <p class="small">L'application s'ouvrira directement sur son adresse Google.</p>
+    <h1>Ouverture de Maison Mérindol…</h1>
+    <p>Si l'application ne s'ouvre pas automatiquement, appuyez ici :</p>
+    <a href="https://script.google.com/macros/s/AKfycbwL_onXxhgq3uibKBuFFF7Rw7U2FqEsQH6D2PW4RlmArprp-F61M5pYuXaoMGQ4jtR9/exec">Ouvrir Maison Mérindol</a>
   </main>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
     }
+    // Remplace la page d'accueil par l'application pour éviter une étape intermédiaire.
+    window.location.replace('https://script.google.com/macros/s/AKfycbwL_onXxhgq3uibKBuFFF7Rw7U2FqEsQH6D2PW4RlmArprp-F61M5pYuXaoMGQ4jtR9/exec');
   </script>
 </body>
 </html>
