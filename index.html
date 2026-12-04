@@ -1,36 +1,82 @@
+
 <!doctype html>
 <html lang="fr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f5f1e8">
+
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Mérindol">
+
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" sizes="180x180" href="/maison-merindol-pwa/icons/apple-touch-icon.png">
-  <title>Ouverture de Maison Mérindol…</title>
+
+  <title>Maison Mérindol</title>
+
   <style>
     * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #f5f1e8; color: #333; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; padding: 24px; }
-    main { max-width: 440px; width: 100%; text-align: center; padding: 32px 24px; background: #fff; border-radius: 20px; box-shadow: 0 8px 30px rgba(0,0,0,.08); }
-    h1 { font-size: 1.5rem; font-weight: 600; margin: 0 0 12px; }
-    p { line-height: 1.55; margin: 0 0 20px; }
-    a { display: inline-block; padding: 14px 20px; background: #48634f; color: #fff; text-decoration: none; border-radius: 12px; font-size: 1rem; font-weight: 600; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f5f1e8;
+      color: #333;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      padding: 24px;
+    }
+
+    main {
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      padding: 32px 24px;
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 8px 30px rgba(0,0,0,.08);
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin: 0 0 12px;
+    }
+
+    p {
+      line-height: 1.55;
+      margin: 0;
+    }
   </style>
 </head>
+
 <body>
   <main>
-    <h1>Ouverture de Maison Mérindol…</h1>
-    <p>Si l'application ne s'ouvre pas automatiquement, appuyez ici :</p>
-    <a href="https://script.google.com/macros/s/AKfycbwL_onXxhgq3uibKBuFFF7Rw7U2FqEsQH6D2PW4RlmArprp-F61M5pYuXaoMGQ4jtR9/exec">Ouvrir Maison Mérindol</a>
+    <h1>Maison Mérindol</h1>
+    <p>Pour installer l'application, utilisez le menu Partager de Safari, puis « Sur l'écran d'accueil ».</p>
   </main>
+
   <script>
     if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
     }
-    // Remplace la page d'accueil par l'application pour éviter une étape intermédiaire.
-    window.location.replace('https://script.google.com/macros/s/AKfycbwL_onXxhgq3uibKBuFFF7Rw7U2FqEsQH6D2PW4RlmArprp-F61M5pYuXaoMGQ4jtR9/exec');
+
+    // Redirection uniquement lorsque l'application est lancée
+    // depuis son icône sur l'écran d'accueil.
+    const isStandalone =
+      window.matchMedia('(display-mode: standalone)').matches ||
+      window.navigator.standalone === true;
+
+    if (isStandalone) {
+      window.location.replace(
+        'https://script.google.com/macros/s/AKfycbwL_onXxhgq3uibKBuFFF7Rw7U2FqEsQH6D2PW4RlmArprp-F61M5pYuXaoMGQ4jtR9/exec'
+      );
+    }
   </script>
 </body>
 </html>
